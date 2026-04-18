@@ -1,0 +1,93 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: campus-badminton-booking-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/badminton_booking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 5s
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    protocol: smtp
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          starttls:
+            enable: false
+  web:
+    locale: zh_CN
+    locale-resolver: fixed
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    secret: "campus-badminton-booking-secret-key-for-jwt-demo-2026"
+    expire-millis: 86400000
+  verification:
+    code-expire-seconds: ${VERIFICATION_CODE_EXPIRE_SECONDS:300}
+    send-cooldown-seconds: ${VERIFICATION_SEND_COOLDOWN_SECONDS:60}
+    daily-limit: ${VERIFICATION_DAILY_LIMIT:10}
+  ai:
+    enabled: ${AI_SERVICE_ENABLED:true}
+    base-url: ${AI_SERVICE_BASE_URL:http://localhost:8000}
+    connect-timeout: ${AI_SERVICE_CONNECT_TIMEOUT:3s}
+    read-timeout: ${AI_SERVICE_READ_TIMEOUT:5s}
+    device-target: ${AI_DEVICE_TARGET:CPU}
+  check-in:
+    token-expire-seconds: ${CHECK_IN_TOKEN_EXPIRE_SECONDS:300}
+  mail:
+    smtp:
+      from-address: ${MAIL_FROM_ADDRESS:${MAIL_USERNAME:}}
+      from-name: ${MAIL_FROM_NAME:校园羽毛球场预约管理系统}
+      subject-prefix: ${MAIL_SUBJECT_PREFIX:[校园羽毛球场预约管理系统]}
+  sms:
+    aliyun:
+      access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+      access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
+      sign-name: ${ALIYUN_SMS_SIGN_NAME:}
+      template-code: ${ALIYUN_SMS_TEMPLATE_CODE:}
+      scheme-name: ${ALIYUN_SMS_SCHEME_NAME:}
+      template-param-json: ${ALIYUN_SMS_TEMPLATE_PARAM_JSON:{"code":"##code##","min":"5"}}
+      country-code: ${ALIYUN_SMS_COUNTRY_CODE:86}
+      code-length: ${ALIYUN_SMS_CODE_LENGTH:6}
+      valid-time-seconds: ${ALIYUN_SMS_VALID_TIME_SECONDS:300}
+      interval-seconds: ${ALIYUN_SMS_INTERVAL_SECONDS:60}
+      duplicate-policy: ${ALIYUN_SMS_DUPLICATE_POLICY:1}
+      code-type: ${ALIYUN_SMS_CODE_TYPE:1}
+      return-verify-code: ${ALIYUN_SMS_RETURN_VERIFY_CODE:false}
+      auto-retry: ${ALIYUN_SMS_AUTO_RETRY:true}
+      region-id: ${ALIYUN_SMS_REGION_ID:ap-southeast-1}
+      endpoint: ${ALIYUN_SMS_ENDPOINT:dypnsapi.aliyuncs.com}
